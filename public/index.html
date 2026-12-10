@@ -1,1 +1,32 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leadameleon</title><style>body{font:16px system-ui;max-width:760px;margin:48px auto;padding:0 20px;background:#f5f7f0;color:#26382d}textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:12px;border:1px solid #aeb9a9;border-radius:8px;margin:6px 0 16px}button{background:#275b3c;color:white;cursor:pointer}article{background:white;border:1px solid #ddd;padding:16px;margin:12px 0;border-radius:10px}a{color:#275b3c}</style><h1>Leadameleon</h1><p>Find conversations where your software could help.</p><form id="form"><label>Describe your software<textarea name="product" required maxlength="1000"></textarea></label><label>Who are your potential customers?<textarea name="targetCustomer" required maxlength="1000"></textarea></label><label>What problem does it solve?<textarea name="problem" required maxlength="1000"></textarea></label><button>Find opportunities</button></form><p id="status" role="status"></p><section id="results"></section><script>const f=document.querySelector('#form'),s=document.querySelector('#status'),out=document.querySelector('#results');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='Searching and qualifying conversations…';out.replaceChildren();try{const r=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const d=await r.json();if(!r.ok)throw Error(d.error||'Search failed');s.textContent=d.opportunities.length+' opportunities found. '+(d.errors||[]).map(x=>x.source+': '+x.message).join('; ');for(const x of d.opportunities){const a=document.createElement('article');for(const t of [x.source+' · '+x.relevanceScore+'/100',x.summary,x.relevanceReason]){const p=document.createElement('p');p.textContent=t;a.append(p)}const l=document.createElement('a');l.href=x.url;l.textContent='Open conversation';l.target='_blank';l.rel='noopener noreferrer';a.append(l);out.append(a)}}catch(e){s.textContent=e.message}finally{b.disabled=false}};</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e32"><title>Leadameleon · Find your people</title>
+  <link rel="icon" href="/chameleon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><img src="/chameleon.svg" alt="" width="40" height="40">Leadameleon<span class="beta">BETA</span></a><span class="top-note"><span class="dot"></span> Built for independent makers</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">LESS SEARCHING. MORE CONNECTING.</p><h1>Your next customer<br>is already <em>talking.</em></h1><p class="lede">Find the conversations where your software can help.<br>Real problems. Relevant people. A reason to reach out.</p><div class="platforms"><span>Reddit</span><span>𝕏 / Twitter</span><span>Google</span><span class="powered">AI-powered discovery ↗</span></div></section>
+    <div class="workspace">
+      <section class="brief panel"><div class="section-heading"><span class="step">01</span><h2>Tell us what you're building</h2></div><p class="muted">A little context helps us find the right conversations.</p>
+        <form id="form"><label for="product">Describe your software <span>01</span></label><textarea id="product" name="product" required maxlength="1000" rows="3" placeholder="A simple invoicing tool that sends payment reminders automatically…"></textarea>
+          <label for="targetCustomer">Who are your potential customers? <span>02</span></label><textarea id="targetCustomer" name="targetCustomer" required maxlength="1000" rows="2" placeholder="Freelance designers and small creative studios…"></textarea>
+          <label for="problem">What problem does it solve? <span>03</span></label><textarea id="problem" name="problem" required maxlength="1000" rows="3" placeholder="Chasing late invoices takes time and makes client relationships awkward…"></textarea>
+          <button class="primary" id="submit" type="submit"><span>Find opportunities</span><span aria-hidden="true">↗</span></button>
+          <button id="example" class="example" type="button">Try an example brief</button>
+        </form><p class="privacy">Your brief is sent to OpenAI and search providers.<br>Results stay in this tab. No outreach is sent.</p>
+      </section>
+      <section class="discovery" aria-labelledby="results-title"><div class="results-heading"><div class="section-heading"><span class="step">02</span><h2 id="results-title">Your opportunities</h2></div><span class="count" id="count">READY WHEN YOU ARE</span></div>
+        <div id="configuration" class="configuration" role="status">Checking search connections…</div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="warnings" class="warnings" hidden></div>
+        <div id="empty" class="empty panel"><div class="radar"><img src="/chameleon.svg" alt="" width="86" height="86"></div><h3>Good conversations are out there.</h3><p>Tell us about your product. We'll look for people<br>asking for recommendations, sharing frustrations,<br>and searching for a better way.</p><div class="process"><span>Discover</span><b>→</b><span>Evaluate</span><b>→</b><span>Connect</span></div></div>
+        <div id="results" aria-busy="false"></div>
+        <p class="results-note">Relevance is an AI assessment, not a promise of buying intent.<br>Read the original conversation before reaching out.</p>
+      </section>
+    </div>
+  </main><footer><span>Leadameleon</span><span>Find your people. Build something that helps.</span><span>Made for the makers.</span></footer>
+</body></html>
