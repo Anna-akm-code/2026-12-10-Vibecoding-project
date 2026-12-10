@@ -1,4 +1,4 @@
-# Leadameleon
+# prosp3ct
 
 A local customer-discovery app for independent software makers. Describe your software, customer and problem; get ranked conversations with a summary, product-fit explanation, score and original source link.
 
