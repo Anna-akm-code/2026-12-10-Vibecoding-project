@@ -1,15 +1,4 @@
 # Leadameleon
+Run locally with Node.js 20+: `npm install`, copy `.env.example` to `.env`, add keys, `npm start`, open http://localhost:3000.
 
-AI search engine for solo software developers looking for customers.
-
-## MVP
-Three-field form: product description, target customer, problem solved. Find opportunities button. Results: source, short summary, reason for relevance, original URL.
-
-## Architecture
-Lovable UI and database → server-side POST /api/search → n8n webhook → AI query generation → Reddit, X and Google collectors → deduplicate → AI qualification → ranked results. Codex handles integration, custom logic and tests. First demonstrate a manually triggered search; add scheduled monitoring once the core works.
-
-## Team
-UI: Lovable form and result cards. Reddit, X, Google: independent collectors. Lead: n8n, AI qualification and integration on her laptop. Each member works on their own branch and opens a PR. See contracts.ts and AGENTS.md.
-
-## Acceptance
-At least one live source returns relevant original conversations, with evidence-based summaries and valid links. Handle partial failures; keep keys server-side; record costs. Use authorized data sources. No automated outreach.
+30-minute MVP: HTML form → POST /api/search → parallel Reddit, X and Google collectors → OpenAI filters and summarizes → result cards. One live source first. UI: public/index.html. Collectors: collectors/reddit.js, twitter.js, google.js. Lead owns server.js and qualify.js. Each collector exports async search(query) returning [{source,url,text}]. Use authorized providers, keep keys in .env, report partial failures. No database or orchestration service required for this demo.
