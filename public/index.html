@@ -1,1 +1,32 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leadameleon</title><style>body{font:16px system-ui;max-width:760px;margin:48px auto;padding:0 20px;background:#f5f7f0;color:#26382d}textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:12px;border:1px solid #aeb9a9;border-radius:8px;margin:6px 0 16px}button{background:#275b3c;color:white;cursor:pointer}article{background:white;border:1px solid #ddd;padding:16px;margin:12px 0;border-radius:10px}a{color:#275b3c}</style><h1>Leadameleon</h1><p>Find conversations where your software could help.</p><form id="form"><label>Describe your software<textarea name="product" required maxlength="1000"></textarea></label><label>Who are your potential customers?<textarea name="targetCustomer" required maxlength="1000"></textarea></label><label>What problem does it solve?<textarea name="problem" required maxlength="1000"></textarea></label><button>Find opportunities</button></form><p id="status" role="status"></p><section id="results"></section><script>const f=document.querySelector('#form'),s=document.querySelector('#status'),out=document.querySelector('#results');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='Searching and qualifying conversations…';out.replaceChildren();try{const r=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const d=await r.json();if(!r.ok)throw Error(d.error||'Search failed');s.textContent=d.opportunities.length+' opportunities found. '+(d.errors||[]).map(x=>x.source+': '+x.message).join('; ');for(const x of d.opportunities){const a=document.createElement('article');for(const t of [x.source+' · '+x.relevanceScore+'/100',x.summary,x.relevanceReason]){const p=document.createElement('p');p.textContent=t;a.append(p)}const l=document.createElement('a');l.href=x.url;l.textContent='Open conversation';l.target='_blank';l.rel='noopener noreferrer';a.append(l);out.append(a)}}catch(e){s.textContent=e.message}finally{b.disabled=false}};</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e32"><title>prosp3ct</title>
+  <link rel="icon" href="/chameleon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><img src="/chameleon.svg" alt="" width="40" height="40">prosp3ct</a></header>
+  <main>
+    <div class="workspace">
+      <section class="brief panel" aria-label="Search form">
+        <form id="form">
+          <label for="product">Describe your software</label><textarea id="product" name="product" required maxlength="1000" rows="3"></textarea>
+          <label for="targetCustomer">Potential customers</label><textarea id="targetCustomer" name="targetCustomer" required maxlength="1000" rows="2"></textarea>
+          <label for="problem">Problem it solves</label><textarea id="problem" name="problem" required maxlength="1000" rows="3"></textarea>
+          <button class="primary" id="submit" type="submit"><span>Find opportunities</span><span aria-hidden="true">↗</span></button>
+          <button id="example" class="example" type="button">Use example</button>
+        </form>
+      </section>
+      <section class="discovery" aria-labelledby="results-title">
+        <div class="results-heading"><h2 id="results-title">Opportunities</h2><span class="count" id="count" hidden></span></div>
+        <div id="configuration" class="configuration" role="status">Checking connections…</div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="warnings" class="warnings" hidden></div>
+        <div id="empty" class="empty panel">No search yet.</div>
+        <div id="results" aria-busy="false"></div>
+      </section>
+    </div>
+  </main>
+</body></html>
