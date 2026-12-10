@@ -42,4 +42,20 @@ After committing or stashing work you want to preserve:
 git switch -c integration/another-attempt working-baseline-3a9211e
 ```
 
-No teammate contributions were merged when this copy was created. No changes were pushed to GitHub.
+## Merge status — 2026-12-10
+
+All branches available from origin at fetch time are included in this branch:
+
+- `origin/main` at `eb90e3c` (already included).
+- `origin/codex/leadameleon-mvp` at `3a9211e` (already included).
+- `origin/lovable/prosp3ct-prototype` at `5dd321e` (merged in `f0291ec` without conflicts).
+
+Before-merge recovery branch: `backup/before-team-merge-20261210`.
+
+The Lovable contribution is a separate React/TanStack prototype in `prosp3ct/`, with its own package.json and test runner. It defaults to mock data; its real API adapter is an unimplemented stub. Merging its source does not switch the root Express app to that UI. The real-search app remains on port 3001. Connecting the prototype to the backend is a separate implementation task.
+
+Root verification: `npm run check` and `npm test` (8 tests). The root test runner is explicitly scoped to `test/*.test.js` so it does not accidentally execute the prototype's Vitest setup. Use `npm run test:prototype` for the nested project's tests after installing its dependencies.
+
+The original working checkout and port 3000 were not modified. No paid provider calls were made for this merge.
+
+Validation after merge: root syntax checks and all 8 backend tests passed; the nested prototype's 1 Vitest routing test and production build also passed. Prototype dependencies were installed with `npm install --ignore-scripts --package-lock=false`; existing Bun lockfile and prototype sources were retained. Build outputs and node_modules remain ignored. Both port 3000 and 3001 health endpoints returned healthy. Independent review confirmed all remote branches are ancestors of the integration branch and found no material merge blockers.

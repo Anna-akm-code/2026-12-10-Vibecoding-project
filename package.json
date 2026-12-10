@@ -6,7 +6,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
+    "test:prototype": "npm --prefix prosp3ct test",
     "check": "node --check server.js && node --check qualify.js && node --check public/app.js"
   },
   "dependencies": { "express": "^5.1.0" }

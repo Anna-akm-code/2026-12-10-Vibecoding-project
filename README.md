@@ -7,14 +7,14 @@ A local customer-discovery app for independent software makers. Describe your so
 Requires **Node.js 22+** (tested on Node 24.13) and npm.
 
 ```powershell
-cd C:\Users\Fujitsu\Desktop\pro3pcts\2026-12-10-Vibecoding-project
+cd C:\Users\Fujitsu\Desktop\pro3pcts\prosp3ct-team-integration
 npm ci
 Copy-Item .env.example .env # First setup only; do not overwrite existing keys.
 notepad .env
 npm start
 ```
 
-Open http://127.0.0.1:3000 (or http://localhost:3000). After editing `.env`, stop the server with Ctrl+C and run `npm start` again. The server binds only to this laptop's loopback interface. `npm start` also works without `.env` and displays setup guidance.
+This integration copy uses PORT=3001 in its local .env. Open http://127.0.0.1:3001 (or http://localhost:3001). See [INTEGRATION.md](INTEGRATION.md) for merged branches and the separate Lovable prototype. After editing `.env`, stop the server with Ctrl+C and run `npm start` again. The server binds only to this laptop's loopback interface. `npm start` also works without `.env` and displays setup guidance.
 
 ## Credentials and costs
 
