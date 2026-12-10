@@ -104,4 +104,3 @@ test('rejects hostile Host/Origin before any paid requests', async () => {
     assert.equal(response.statusCode, 403);
   });
 });
-
